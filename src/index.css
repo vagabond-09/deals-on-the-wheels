@@ -1,0 +1,911 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Barlow Condensed:Bold";
+  src: url("https://static.figma.com/font/BarlowCondensed-Bold_2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono:Regular";
+  src: url("https://static.figma.com/font/IBMPlexMono-Regular_2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Inter:Bold";
+  src: url("https://static.figma.com/font/Inter_1") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: "Inter:Medium";
+  src: url("https://static.figma.com/font/Inter_1") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: "Inter:Regular";
+  src: url("https://static.figma.com/font/Inter_1") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Inter:Semi Bold";
+  src: url("https://static.figma.com/font/Inter_1") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+}
+
+:root {
+  color: #f3f1eb;
+  background: #0c1013;
+  font-family: "Inter:Regular", Arial, sans-serif;
+  font-synthesis: none;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  background: #0c1013;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+.site-shell {
+  min-height: 100dvh;
+  overflow: hidden;
+  background: #0c1013;
+}
+
+.page-pad {
+  padding-inline: max(72px, calc((100vw - 1440px) / 2 + 72px));
+}
+
+.mobile-only,
+.mobile-art,
+.mobile-care {
+  display: none;
+}
+
+.announcement {
+  position: relative;
+  height: 32px;
+  padding: 9px max(72px, calc((100vw - 1440px) / 2 + 72px)) 0;
+  background: #1c252b;
+  color: #a8b0b7;
+  font-family: "IBM Plex Mono:Regular", monospace;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.delivery-note {
+  position: absolute;
+  right: max(72px, calc((100vw - 1440px) / 2 + 72px));
+  top: 8px;
+  color: #f3f1eb;
+  font-family: "Inter:Regular", sans-serif;
+  font-size: 11px;
+}
+
+.site-header {
+  position: relative;
+  display: grid;
+  grid-template-columns: 226px 260px minmax(300px, 456px) 1fr 112px;
+  align-items: center;
+  height: 88px;
+  border-bottom: 1px solid #2b343b;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.brand strong {
+  font-family: "Inter:Bold", sans-serif;
+  font-size: 23px;
+  line-height: 1.25;
+}
+
+.brand span {
+  color: #a8b0b7;
+  font-family: "Inter:Medium", sans-serif;
+  font-size: 10px;
+}
+
+nav {
+  display: flex;
+  gap: 42px;
+  font-size: 14px;
+}
+
+nav a {
+  color: #a8b0b7;
+  text-decoration: none;
+}
+
+nav a:first-child {
+  color: #f3f1eb;
+  font-family: "Inter:Semi Bold", sans-serif;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding-inline: 13px;
+  border: 1px solid #2b343b;
+  border-radius: 6px;
+  background: #161d23;
+}
+
+.search img {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+}
+
+.search input {
+  width: 100%;
+  margin-left: 12px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #f3f1eb;
+  font-family: "Inter:Regular", sans-serif;
+  font-size: 13px;
+}
+
+.search input::placeholder {
+  color: #a8b0b7;
+  opacity: 1;
+}
+
+.cart-button,
+.catalog-controls button,
+.catalog-footer button {
+  border: 1px solid #2b343b;
+  border-radius: 6px;
+  background: #161d23;
+  color: #f3f1eb;
+  font-family: "Inter:Semi Bold", sans-serif;
+  font-size: 13px;
+}
+
+.cart-button {
+  grid-column: 5;
+  width: 112px;
+  height: 44px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 504px;
+  gap: 56px;
+  align-items: center;
+  height: 296px;
+  border-bottom: 1px solid #2b343b;
+  background: #11181d;
+}
+
+.eyebrow {
+  margin: 0;
+  color: #76c9eb;
+  font-family: "IBM Plex Mono:Regular", monospace;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.hero h1,
+.catalog-heading h2,
+.collector-care h2 {
+  margin: 0;
+  font-family: "Barlow Condensed:Bold", sans-serif;
+  font-weight: 700;
+}
+
+.hero h1 {
+  margin-top: 12px;
+  font-size: 68px;
+  line-height: 0.99;
+}
+
+.hero-copy > p:last-child {
+  margin: 8px 0 0;
+  color: #a8b0b7;
+  font-size: 14px;
+  line-height: normal;
+}
+
+.hero-illustration {
+  position: relative;
+  width: 504px;
+  height: 256px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #172128;
+}
+
+.hero-illustration strong {
+  position: absolute;
+  left: 24px;
+  top: -16px;
+  color: #26343d;
+  font-family: "Barlow Condensed:Bold", sans-serif;
+  font-size: 144px;
+  line-height: normal;
+}
+
+.hero-illustration img {
+  position: absolute;
+  left: 32px;
+  top: 65px;
+  width: 440px;
+  height: 160.77px;
+}
+
+.garage-code,
+.scale-label {
+  position: absolute;
+  z-index: 1;
+  color: #a8b0b7;
+  font-family: "IBM Plex Mono:Regular", monospace;
+  font-size: 9px;
+}
+
+.garage-code {
+  top: 21px;
+  right: 49px;
+  font-size: 10px;
+}
+
+.scale-label {
+  left: 24px;
+  bottom: 20px;
+}
+
+.collection-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 64px;
+  border-bottom: 1px solid #2b343b;
+}
+
+.collection-tabs button {
+  height: 36px;
+  padding-inline: 28px;
+  border: 1px solid #2b343b;
+  border-radius: 6px;
+  background: #161d23;
+  color: #f3f1eb;
+  font-family: "Inter:Semi Bold", sans-serif;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.collection-tabs button.active {
+  border-color: #f3f1eb;
+  background: #f3f1eb;
+  color: #0c1013;
+}
+
+.catalog {
+  padding-top: 23px;
+}
+
+.catalog-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 40px;
+}
+
+.catalog-heading h2 {
+  font-size: 30px;
+  line-height: normal;
+}
+
+.catalog-heading span {
+  color: #a8b0b7;
+  font-family: "IBM Plex Mono:Regular", monospace;
+  font-size: 12px;
+}
+
+.catalog-heading i {
+  padding-inline: 8px;
+  font-style: normal;
+}
+
+.catalog-controls {
+  position: relative;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  height: 62px;
+}
+
+.catalog-controls button {
+  height: 36px;
+  padding-inline: 30px;
+}
+
+.catalog-controls p {
+  position: absolute;
+  left: 50%;
+  margin: 0;
+  translate: -50%;
+  color: #a8b0b7;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.catalog-controls .sort {
+  width: 190px;
+  margin-left: auto;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.product-card {
+  min-width: 0;
+  height: 340px;
+  overflow: hidden;
+  border: 1px solid #2b343b;
+  border-radius: 8px;
+  background: #161d23;
+}
+
+.product-visual {
+  position: relative;
+  height: 165px;
+  background: #202c34;
+}
+
+.product-card:nth-child(even) .product-visual {
+  background: #1d272f;
+}
+
+.product-index,
+.illustration-label {
+  position: absolute;
+  left: 12px;
+  color: #a8b0b7;
+  font-family: "IBM Plex Mono:Regular", monospace;
+}
+
+.product-index {
+  top: 11px;
+  font-size: 9px;
+}
+
+.illustration-label {
+  bottom: 10px;
+  font-size: 8px;
+}
+
+.car-art.desktop-art {
+  position: absolute;
+  left: 50%;
+  top: 40px;
+  width: 270px;
+  height: 98.654px;
+  translate: -50%;
+}
+
+.product-copy {
+  position: relative;
+  height: 175px;
+  padding: 14px 13px;
+}
+
+.product-collection {
+  overflow: hidden;
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.product-copy h3 {
+  min-height: 20px;
+  margin: 7px 0 0;
+  font-family: "Inter:Semi Bold", sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: normal;
+}
+
+.product-detail {
+  margin: 10px 0 0;
+  color: #a8b0b7;
+  font-size: 11px;
+}
+
+.price-row {
+  position: absolute;
+  left: 13px;
+  bottom: 35px;
+}
+
+.price-row strong {
+  font-family: "Inter:Semi Bold", sans-serif;
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.desktop-stock {
+  position: absolute;
+  left: 13px;
+  bottom: 13px;
+  color: #a8b0b7;
+  font-size: 10px;
+}
+
+.add-button {
+  position: absolute;
+  right: 13px;
+  bottom: 17px;
+  width: 115px;
+  height: 38px;
+  border: 0;
+  border-radius: 6px;
+  background: #ff642d;
+  color: #0c1013;
+  font-family: "Inter:Semi Bold", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.add-button:hover {
+  background: #ff7a4c;
+}
+
+.catalog-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  color: #a8b0b7;
+  font-size: 12px;
+}
+
+.catalog-footer button {
+  width: 250px;
+  height: 40px;
+}
+
+.no-results {
+  grid-column: 1 / -1;
+  min-height: 300px;
+  color: #a8b0b7;
+}
+
+.collector-care {
+  min-height: 140px;
+  border-block: 1px solid #2b343b;
+  background: #131b20;
+}
+
+.desktop-care {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding-top: 27px;
+}
+
+.desktop-care h3 {
+  margin: 14px 0 8px;
+  font-family: "Inter:Semi Bold", sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.desktop-care div > p:last-child {
+  margin: 0;
+  color: #a8b0b7;
+  font-size: 12px;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100px;
+}
+
+.footer strong {
+  font-family: "Inter:Bold", sans-serif;
+  font-size: 16px;
+}
+
+.footer p,
+.footer-right a {
+  margin: 7px 0 0;
+  color: #a8b0b7;
+  font-family: "IBM Plex Mono:Regular", monospace;
+  font-size: 11px;
+  text-decoration: none;
+}
+
+.footer-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  color: #a8b0b7;
+  font-size: 12px;
+}
+
+.footer-right a {
+  margin: 0;
+  color: #76c9eb;
+  font-size: 10px;
+}
+
+@media (max-width: 760px) {
+  .desktop-only,
+  .desktop-art,
+  .desktop-care,
+  nav,
+  .delivery-note,
+  .hero-illustration {
+    display: none !important;
+  }
+
+  .mobile-only,
+  .mobile-art,
+  .mobile-care {
+    display: block;
+  }
+
+  .page-pad {
+    padding-inline: 20px;
+  }
+
+  .announcement {
+    height: 28px;
+    padding: 8px 20px 0;
+    font-size: 9px;
+  }
+
+  .site-header {
+    display: block;
+    height: 130px;
+    padding-top: 18px;
+  }
+
+  .brand strong {
+    font-size: 20px;
+  }
+
+  .brand span {
+    font-size: 9px;
+  }
+
+  .cart-button {
+    position: absolute;
+    top: 18px;
+    right: 20px;
+    width: 88px;
+    height: 40px;
+  }
+
+  .search {
+    position: absolute;
+    top: 76px;
+    left: 20px;
+    right: 20px;
+    height: 40px;
+    padding-inline: 11px;
+  }
+
+  .search input::placeholder {
+    color: transparent;
+  }
+
+  .search input::before {
+    content: "";
+  }
+
+  .search input {
+    position: relative;
+  }
+
+  .search:after {
+    content: "Find your next casting";
+    position: absolute;
+    left: 39px;
+    color: #a8b0b7;
+    font-size: 13px;
+    pointer-events: none;
+  }
+
+  .search:focus-within:after,
+  .search:has(input:not(:placeholder-shown)):after {
+    display: none;
+  }
+
+  .hero {
+    display: block;
+    height: 180px;
+    padding-top: 19px;
+  }
+
+  .hero .eyebrow {
+    font-size: 10px;
+  }
+
+  .hero h1 {
+    margin-top: 7px;
+    font-size: 40px;
+    line-height: 1.02;
+  }
+
+  .hero-copy > p:last-child {
+    margin-top: 9px;
+    font-size: 12px;
+  }
+
+  .collection-tabs {
+    gap: 8px;
+    height: 54px;
+    overflow: hidden;
+  }
+
+  .collection-tabs button {
+    flex: 0 0 auto;
+    padding-inline: 15px;
+  }
+
+  .collection-tabs button:nth-child(n + 4) {
+    display: none;
+  }
+
+  .catalog {
+    padding-top: 15px;
+  }
+
+  .catalog-heading {
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .catalog-heading h2 {
+    font-size: 23px;
+    white-space: nowrap;
+  }
+
+  .catalog-heading span {
+    font-family: "Inter:Regular", sans-serif;
+    font-size: 10px;
+    white-space: nowrap;
+  }
+
+  .catalog-heading i {
+    display: none;
+  }
+
+  .catalog-heading i:after {
+    content: "·";
+  }
+
+  .catalog-controls {
+    display: grid;
+    grid-template-columns: 136px 90px 108px;
+    gap: 8px;
+    height: 82px;
+    padding-top: 19px;
+  }
+
+  .catalog-controls button,
+  .catalog-controls .sort {
+    width: 100%;
+    height: 42px;
+    padding: 0;
+  }
+
+  .catalog-controls p {
+    top: 76px;
+    left: 0;
+    translate: 0;
+    font-size: 10px;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding-top: 26px;
+  }
+
+  .product-card {
+    height: 320px;
+  }
+
+  .product-card.card-7,
+  .product-card.card-8 {
+    display: none;
+  }
+
+  .product-visual {
+    height: 129px;
+  }
+
+  .product-index {
+    top: 11px;
+  }
+
+  .illustration-label {
+    bottom: 8px;
+  }
+
+  .car-art.mobile-art {
+    position: absolute;
+    left: 50%;
+    top: 42px;
+    width: 142px;
+    height: 51.885px;
+    translate: -50%;
+  }
+
+  .product-copy {
+    height: 191px;
+    padding-top: 12px;
+  }
+
+  .product-collection {
+    font-size: 9px;
+  }
+
+  .product-copy h3 {
+    min-height: 48px;
+    margin-top: 6px;
+    font-size: 14px;
+    line-height: 1.08;
+  }
+
+  .product-detail {
+    min-height: 24px;
+    margin-top: 6px;
+    font-size: 10px;
+    line-height: 1.2;
+  }
+
+  .price-row {
+    display: flex;
+    right: 13px;
+    bottom: 60px;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+
+  .price-row strong {
+    font-size: 16px;
+  }
+
+  .mobile-stock {
+    color: #a8b0b7;
+    font-size: 10px;
+  }
+
+  .add-button {
+    right: 13px;
+    bottom: 13px;
+    left: 13px;
+    width: auto;
+    height: 34px;
+  }
+
+  .catalog-footer {
+    height: 48px;
+  }
+
+  .catalog-footer button {
+    width: 100%;
+    height: 36px;
+  }
+
+  .collector-care {
+    min-height: 156px;
+    padding-top: 19px;
+  }
+
+  .mobile-care .eyebrow {
+    font-size: 10px;
+  }
+
+  .mobile-care h2 {
+    margin-top: 8px;
+    font-size: 22px;
+  }
+
+  .mobile-care > p:last-child {
+    margin: 8px 0 0;
+    color: #a8b0b7;
+    font-size: 12px;
+    line-height: normal;
+  }
+
+  .footer {
+    height: 100px;
+  }
+
+  .footer strong {
+    font-size: 14px;
+  }
+
+  .footer p {
+    font-size: 10px;
+  }
+
+  .footer-right {
+    display: none;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1100px) {
+  .page-pad {
+    padding-inline: 32px;
+  }
+
+  .site-header {
+    grid-template-columns: 220px 1fr 112px;
+  }
+
+  .site-header nav {
+    display: none;
+  }
+
+  .search {
+    grid-column: 2;
+  }
+
+  .hero {
+    grid-template-columns: 1fr 42%;
+  }
+
+  .hero h1 {
+    font-size: 52px;
+  }
+
+  .hero-illustration {
+    width: 100%;
+  }
+
+  .hero-illustration img {
+    left: 50%;
+    translate: -50%;
+  }
+
+  .collection-tabs {
+    overflow-x: auto;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
